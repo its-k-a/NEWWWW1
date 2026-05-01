@@ -2,49 +2,41 @@
 <html lang="en">
     <head>
         <meta charset="UTF-8">
-        <title>Title</title>
-        <link rel="stylesheet" href="../styles.css">
+        <title>Fruits</title>
+        <link rel="stylesheet" href="../styles/styles.css">
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     </head>
+
     <body>
 
-      <h1>Fun Facts about One Piece</h1>
+        <h1>Fun Facts about One Piece</h1>
 
-      <nav>
-        <a href="../pages/index.html">Home</a>
-        <a href="../pages/about.html">About</a>
-        <a href="../pages/extra.html">Images</a>
-        <a href="../pages/contact.html">Contact</a>
-      </nav>
-
+        <nav>
+            <a href="../pages/index.html">Home</a>
+            <a href="../pages/about.html">About</a>
+            <a href="../pages/extra.html">Images</a>
+            <a href="../pages/contact.html">Contact</a>
+        </nav>
 
         <section id="fruits-section">
 
             <h2>One Piece Fruits:</h2>
 
-            <ol>
-                <li class="important">Gomu Gomu no Mi : gum fruit</li>
-                <li>Neko Neko no Mi : cat fruit</li>
-                <li>Gura Gura no Mi : tremor fruit</li>
-                <li>Yami Yami no Mi : dark fruit</li>
-                <li>Mera Mera no Mi : flame fruit</li>
-                <li>Ope Ope no Mi : control fruit</li>
-                <li>Goro Goro no Mi : lightning fruit</li>
-                <li>Hito Hito no Mi : human fruit</li>
-                <li>Bara Bara no Mi : chop fruit</li>
-                <li>Tori Tori no Mi : bird fruit</li>
-                <li class="important">Uo Uo no Mi : fish fruit used by kaido making him a dragon</li>
-                <li>Magu Magu no Mi : magma fruit</li>
-                <li>Mero Mero no Mi : love fruit</li>
-                <li>Horo Horo no Mi : hollow fruit</li>
-                <li>Nikyu Nikyu no Mi : paw fruit</li>
-                <li>Doku Doku no Mi: venom fruit</li>
-                <li>Suna Suna no Mi : sand fruit</li>
-                <li>Hie Hie no Mi : ice fruit</li>
-                <li>Pika Pika no Mi : light fruit</li>
-                <li>Bari Bari no Mi : barrier fruit</li>
+            <ol id="fruit-list">
+                <p>Loading fruits...</p>
             </ol>
 
-            <p class="summary">Although there are increasingly more fruits than these with many unique abilities; these are the main and most important fruits used within One Piece.</p>
+            <form id="fruit-form">
+                <input type="text" id="fruit-name" placeholder="Fruit Name" required>
+                <input type="text" id="fruit-power" placeholder="Power" required>
+                <button type="submit">Add Fruit</button>
+            </form>
+
+            <p id="status-message"></p>
+
+            <p class="summary">
+                Although there are increasingly more fruits than these with many unique abilities; these are the main and most important fruits used within One Piece.
+            </p>
 
         </section>
 
@@ -53,5 +45,8 @@
         <footer id="page-footer">
             <p>@Copyright 2025</p>
         </footer>
+
+        <script src="../scripts/main.js"></script>
+
     </body>
 </html>
