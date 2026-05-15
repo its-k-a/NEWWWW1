@@ -6,6 +6,7 @@ const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const fruitList = document.getElementById("fruit-list");
 const fruitForm = document.getElementById("fruit-form");
+let editingId = null;
 
 
 async function loadFruits() {
@@ -32,6 +33,27 @@ async function loadFruits() {
     }
 }
 
+async function deleteFruit(id) {
+    console.log("Deleting fruit:", id);
+
+    try {
+        const { error } = await db
+            .from("fruits")
+            .delete()
+            .eq("id", id);
+
+        if (error) {
+            console.error("Delete error:", error);
+            alert("Failed to delete fruit");
+            return;
+        }
+
+        await loadFruits();
+    } catch (err) {
+        console.error("Catch delete error:", err);
+    }
+}
+
 function renderFruits(fruits) {
     if (!fruits || fruits.length === 0) {
         fruitList.innerHTML = "<p>No fruits found</p>";
@@ -44,11 +66,28 @@ function renderFruits(fruits) {
         html += `
             <li>
                 <strong>${fruit.name}</strong> - ${fruit.power}
+
+                <button onclick="editFruit('${fruit.id}', '${fruit.name}', '${fruit.power}')">
+                    Edit
+                </button>
+
+                <button onclick="deleteFruit('${fruit.id}')">
+                    Delete
+                </button>
             </li>
         `;
     });
 
     fruitList.innerHTML = html;
+}
+
+function editFruit(id, name, power) {
+    editingId = id;
+
+    document.getElementById("fruit-name").value = name;
+    document.getElementById("fruit-power").value = power;
+
+    document.querySelector("#fruit-form button").textContent = "Update Fruit";
 }
 
 async function addFruit(event) {
@@ -62,37 +101,51 @@ async function addFruit(event) {
         power: powerInput.value.trim()
     };
 
-    console.log("Adding fruit:", newFruit);
-
-    // ✅ basic validation (uses conditionals = rubric)
     if (!newFruit.name || !newFruit.power) {
         alert("Please fill out both fields");
         return;
     }
 
     try {
-        const { data, error } = await db
-            .from("fruits")
-            .insert([newFruit])
-            .select(); // 🔥 THIS IS IMPORTANT
 
-        if (error) {
-            console.error("Insert error:", error);
-            alert("Error adding fruit");
-            return;
+        if (editingId) {
+            const { data, error } = await db
+                .from("fruits")
+                .update(newFruit)
+                .eq("id", editingId)
+                .select();
+
+            if (error) {
+                console.error("Update error:", error);
+                alert("Error updating fruit");
+                return;
+            }
+
+            editingId = null;
+            document.querySelector("#fruit-form button").textContent = "Add Fruit";
+
+        }
+        else {
+            const { data, error } = await db
+                .from("fruits")
+                .insert([newFruit])
+                .select();
+
+            if (error) {
+                console.error("Insert error:", error);
+                alert("Error adding fruit");
+                return;
+            }
         }
 
-        console.log("Inserted:", data);
-
-        // Clear form
+        // clear form
         nameInput.value = "";
         powerInput.value = "";
 
-        // 🔥 Force reload AFTER insert finishes
         await loadFruits();
 
     } catch (err) {
-        console.error("Catch insert error:", err);
+        console.error("Catch error:", err);
         alert("Something went wrong");
     }
 }
